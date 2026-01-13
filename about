@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Fresh Vision Realty | Editorial Layout</title>
+
+  <!-- Tailwind CDN (play CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts + Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "vision-dark": "#0f172a",
+            "vision-light": "#f8fafc",
+            "vision-gold": "#C5A059",
+            "vision-blue": "#1e293b",
+          },
+          fontFamily: {
+            sans: ["Montserrat", "sans-serif"],
+            serif: ["Playfair Display", "serif"],
+          },
+          keyframes: {
+            fadeUp: {
+              "0%": { opacity: "0", transform: "translateY(18px)" },
+              "100%": { opacity: "1", transform: "translateY(0)" },
+            },
+          },
+          animation: {
+            "fade-in-up": "fadeUp 900ms ease-out both",
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: light;
+    }
+
+    /* Indigo-style hero: crisp, editorial, with subtle dark veil */
+    .hero-gradient {
+      background-image:
+        linear-gradient(rgba(15, 23, 42, 0.55), rgba(15, 23, 42, 0.35)),
+        url("https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    /* Disable fixed attachment on mobile (prevents iOS jank and weird zoom) */
+    @media (min-width: 1024px) {
+      .hero-gradient {
+        background-attachment: fixed;
+      }
+    }
+
+    /* Editorial typography */
+    .editorial-text {
+      line-height: 1.95;
+      letter-spacing: 0.01em;
+    }
+
+    /* Softer selection */
+    ::selection {
+      background: #C5A059;
+      color: #fff;
+    }
+
+    /* Reduce motion if user prefers */
+    @media (prefers-reduced-motion: reduce) {
+      .motion-safe\\:animate-fade-in-up {
+        animation: none !important;
+      }
+      .transition,
+      .hover\\:grayscale-0 {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="font-sans text-slate-700 antialiased bg-white">
+
+  <!-- BLOCK 1: HERO (Clean & Centered) -->
+  <header class="hero-gradient min-h-[85vh] flex items-center justify-center text-center text-white px-6">
+    <div class="max-w-5xl w-full space-y-8 motion-safe:animate-fade-in-up">
+      <p class="text-xs md:text-sm font-medium tracking-[0.32em] uppercase text-white/90">Fresh Vision Realty</p>
+
+      <h1 class="font-serif font-semibold leading-[1.05] text-4xl sm:text-5xl md:text-7xl lg:text-8xl">
+        More Than Real Estate.
+        <span class="block italic font-normal opacity-90 mt-3">This is a Movement.</span>
+      </h1>
+
+      <div class="w-20 h-px bg-white/60 mx-auto"></div>
+
+      <!-- Optional: subtle down cue like Indigo (safe + minimal) -->
+      <div class="pt-6">
+        <a href="#intro" class="inline-flex items-center gap-3 text-xs tracking-[0.32em] uppercase text-white/85 hover:text-white transition">
+          Scroll
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-full border border-white/30">
+            <i class="fa-solid fa-arrow-down text-[11px]"></i>
+          </span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- BLOCK 2: INTRO (Wide & Minimal) -->
+  <section id="intro" class="py-24 md:py-32 px-6 sm:px-12 bg-white">
+    <div class="max-w-4xl mx-auto text-center">
+      <p class="text-xl md:text-2xl font-serif text-vision-dark leading-relaxed">
+        “If you’re looking for a brokerage that treats you like a transaction number, you’re in the wrong place.
+        But if you’re looking for a team that is obsessed with your transformation, welcome home.”
+      </p>
+    </div>
+  </section>
+
+  <!-- BLOCK 3: MEET THE BRYANTS (Split Layout) -->
+  <section class="w-full bg-vision-light">
+    <div class="grid grid-cols-1 lg:grid-cols-2">
+
+      <!-- Image Side -->
+      <div class="relative min-h-[420px] lg:min-h-[680px] flex items-center justify-center bg-vision-light">
+        <img
+          src="https://res.cloudinary.com/dxbcq4dor/image/upload/v1768284336/Untitled_design_2_pkho1m.png"
+          alt="Marquetta and Vernon Bryant"
+          class="w-full h-full max-w-none object-cover object-center transition duration-700"
+          loading="lazy"
+        />
+      </div>
+
+      <!-- Text Side -->
+      <div class="px-6 sm:px-12 lg:px-20 py-16 lg:py-24 flex flex-col justify-center">
+        <span class="text-vision-gold font-bold tracking-[0.28em] text-xs uppercase mb-4">Founders</span>
+        <h2 class="text-3xl sm:text-4xl font-serif text-vision-dark mb-8">Meet The Bryants</h2>
+
+        <div class="editorial-text text-slate-600 space-y-6 text-base sm:text-lg">
+          <p>
+            We are Marquetta and Vernon Bryant. To understand why we do this, you have to understand where we came from.
+            For years, Vernon served this country as a member of the armed forces. Like so many veterans, he gave his time,
+            his body, and his energy to a mission bigger than himself.
+          </p>
+          <p>
+            When he retired as a disabled veteran, we made a family decision: We were done surviving. We decided to build a
+            life where his time belonged to him, not a clock.
+          </p>
+          <p>
+            Marquetta brings over <strong>15 years of real estate experience</strong> to Fresh Vision Realty. She is both a
+            licensed <strong>Real Estate Broker</strong> and a <strong>Mortgage Loan Officer</strong>, which allows her to
+            guide clients through the entire wealth-building process—from strategy and acquisition to financing and
+            long-term protection.
+          </p>
+          <p>
+            That dual expertise means fewer handoffs, clearer guidance, and smarter decisions. It’s not about closing
+            deals quickly. It’s about helping families make moves they can stand on ten and twenty years from now.
+          </p>
+          <p>
+            Today, Fresh Vision Realty operates with intention, flexibility, and systems that prioritize people over
+            pressure. We built this company to create freedom for our family first—and now we use it to help others do
+            the same.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BLOCK 4: PHILOSOPHY (3 Columns - Editorial) -->
+  <section class="py-24 md:py-32 px-6 sm:px-12 bg-white">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-16 md:mb-20 text-center">
+        <h2 class="text-3xl md:text-4xl font-serif text-vision-dark">The Fresh Vision Philosophy</h2>
+        <div class="w-24 h-px bg-vision-gold mx-auto mt-6"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-14 md:gap-10">
+
+        <div class="text-center md:text-left">
+          <span class="block text-5xl font-serif text-vision-gold/20 mb-4">01</span>
+          <h3 class="text-sm font-bold text-vision-dark uppercase tracking-[0.22em] mb-4">First-Time Buyers</h3>
+          <p class="text-slate-600 leading-relaxed">
+            We don’t just find you a house. We teach you the “ancestral math” of how an asset can shift your family’s
+            trajectory. We turn tenants into owners.
+          </p>
+        </div>
+
+        <div class="text-center md:text-left">
+          <span class="block text-5xl font-serif text-vision-gold/20 mb-4">02</span>
+          <h3 class="text-sm font-bold text-vision-dark uppercase tracking-[0.22em] mb-4">Investors</h3>
+          <p class="text-slate-600 leading-relaxed">
+            We don’t just look at cap rates. We look at systems. We teach you how to build a portfolio that runs without
+            you, so you don’t create another job for yourself.
+          </p>
+        </div>
+
+        <div class="text-center md:text-left">
+          <span class="block text-5xl font-serif text-vision-gold/20 mb-4">03</span>
+          <h3 class="text-sm font-bold text-vision-dark uppercase tracking-[0.22em] mb-4">Agents</h3>
+          <p class="text-slate-600 leading-relaxed">
+            We’re building a new breed of digital-nomad agents. Realtors who use AI and automation to scale their business
+            without burning out.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOCK 5: LEGACY (Text Left, Quote Right) -->
+  <section class="py-24 md:py-32 bg-vision-dark text-white">
+    <div class="max-w-7xl mx-auto px-6 sm:px-12 grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-20 items-center">
+
+      <div>
+        <span class="text-vision-gold font-bold tracking-[0.28em] text-xs uppercase mb-6 block">The Heartbeat</span>
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-serif mb-8 leading-tight">The Mabel &amp; Augustus Foundation</h2>
+
+        <p class="text-white/75 text-base sm:text-lg mb-10 leading-relaxed">
+          You might wonder why we go so hard. The answer is legacy. A portion of every transaction goes directly back into
+          the community. We route donations through vetted partners or designated programs so funding goes where it’s intended.
+        </p>
+
+        <div class="space-y-8 border-t border-white/10 pt-10">
+          <div>
+            <h3 class="font-serif text-2xl text-white mb-2">The “Nettie” Grant</h3>
+            <p class="text-sm text-white/60">We donate to the Ricky Battle College Scholarship for students attending college, help cover homeschool supplies or co-op fees, and fund extracurricular activities for children.</p>
+          </div>
+          <div>
+            <h3 class="font-serif text-2xl text-white mb-2">The “Mabel’s Key” Grant</h3>
+            <p class="text-sm text-white/60">Down payment and closing cost assistance for first-time buyers.</p>
+          </div>
+          <div>
+            <h3 class="font-serif text-2xl text-white mb-2">The “Augustus” Grant</h3>
+            <p class="text-sm text-white/60">Veteran-focused support and youth sports. This portion is designated for veterans (through vetted partners for wellness needs like therapy or medical support) and for youth sports fees, registration, and equipment. </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="relative border border-white/10 p-10 sm:p-12 flex items-center justify-center min-h-[420px] bg-white/5">
+        <div class="text-center max-w-md">
+          <p class="font-serif text-2xl sm:text-3xl italic text-vision-gold leading-relaxed">
+            “Always have enough for you, and a little extra in the purse in case someone is in need.”
+          </p>
+          <p class="mt-6 text-xs uppercase tracking-[0.28em] text-white/45">— Mabel</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BLOCK 6: TRANSITION INTO AGENTS (Lofty block will follow) -->
+  <section class="py-24 md:py-28 px-6 sm:px-12 bg-white">
+    <div class="max-w-5xl mx-auto text-center">
+      <p class="text-xs font-semibold tracking-[0.32em] uppercase text-vision-gold">The Team</p>
+      <h2 class="mt-4 text-3xl sm:text-4xl font-serif text-vision-dark">Meet the Visionaries</h2>
+      <div class="w-20 h-px bg-vision-gold/70 mx-auto mt-6"></div>
+      <p class="mt-8 text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl mx-auto">
+        Fresh Vision Realty isn’t built on one person. It’s built on a standard. Our agents are carefully selected,
+        coached, and supported so every client gets the same level of strategy, communication, and protection.
+        Below you’ll meet the people who carry this work forward every day.
+      </p>
+
+      <!-- Place your Lofty Agents block directly under this section -->
+      
+    </div>
+  </section>
+
+</body>
+</html>
